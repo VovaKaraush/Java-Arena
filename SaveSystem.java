@@ -5,7 +5,7 @@ public class SaveSystem {
 
     public static void saveGame(Player player) throws IOException {
         try (BufferedWriter w = new BufferedWriter(new FileWriter(SAVE_FILE))) {
-            w.write(player.name + "," + player.gold + "\n");
+            w.write(player.name + "," + player.gold + "," + player.potionAmount + "\n");
             for (Beast beast : player.bestiary.getBeasts()) {
                 w.write(beast.getClass().getSimpleName() + "," + beast.getName() + "," + 
                         beast.getType() + "," + beast.maxHp + "," + beast.currentHp + "," + beast.damage + "\n");
@@ -19,6 +19,7 @@ public class SaveSystem {
             String[] data = r.readLine().split(",");
             player.name = data[0];
             player.gold = Integer.parseInt(data[1]);
+            player.potionAmount = Integer.parseInt(data[2]);
         }
         player.bestiary = new Bestiary(10);
         

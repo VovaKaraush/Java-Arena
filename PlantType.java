@@ -6,10 +6,11 @@ public class PlantType extends Beast{
 
     @Override
     public void Attack(Beast target) {
-        if (target.getType().equals("Water")){
-            target.currentHp -= this.damage * 2;
-        } else {
-            target.currentHp -= this.damage;
+        switch (target.getType()) {
+            case "Water":
+                target.currentHp -= this.damage * 2;
+            default:
+                target.currentHp -= this.damage;
         }
     }
 

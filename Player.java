@@ -2,6 +2,7 @@ public class Player {
 
     public String name;
     public int gold;
+    public int potionAmount;
     public Bestiary bestiary;
     public int activeBeast;
 
@@ -12,6 +13,10 @@ public class Player {
 
     public Beast GetActiveBeast() {
         return bestiary.getBeast(activeBeast);
+    }
+
+    public int getPotions(){
+        return this.potionAmount;
     }
     
 }

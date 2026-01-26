@@ -25,7 +25,7 @@ public class Bestiary {
             return false;
         }
         beasts.add(b);
-        System.out.println(b.getName() + " added to your Bestiary.");
+        System.out.println("\n" + b.getName() + " added to your Bestiary.\n");
         return true;
     }
 
@@ -39,10 +39,10 @@ public class Bestiary {
 
     public void listBeasts() {
         if (beasts.isEmpty()) {
-            System.out.println("Your Bestiary is empty.");
+            System.out.println("\nYour Bestiary is empty.\n");
             return;
         }
-        System.out.println("=== Your Bestiary ===");
+        System.out.println("\n=== Your Bestiary ===\n");
         for (int i = 0; i < beasts.size(); i++){
             System.out.println(i+1 + ": " + beasts.get(i).getStats());
         }

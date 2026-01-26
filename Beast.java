@@ -7,6 +7,7 @@ public abstract class Beast {
     protected int maxHp;
     protected int currentHp;
     protected int damage;
+    protected boolean ko;
 
     public Beast(String name, String type, int maxHp, int damage) {
         this.name = name;
@@ -16,9 +17,19 @@ public abstract class Beast {
         this.maxHp = maxHp;
         this.currentHp = maxHp;
         this.damage = damage;
+        this.ko = false;
     }
 
     public abstract void Attack(Beast b);
+
+    public boolean isKo(){
+        if (currentHp <= 0) {
+            this.ko = true;
+        } else {
+            this.ko = false;
+        }
+        return this.ko;
+    }
 
     public String getStats(){
         return name + " | Type : " + type + " | Health : " + currentHp + "hp/" + maxHp + "hp" + "\n";

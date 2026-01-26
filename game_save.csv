@@ -1,2 +1,4 @@
-DJK,100
-WaterType,Drowning Whip,Plant,55,8
+DJK,100,5
+FireType,Pyro Butcher,Fire,50,50,10
+WaterType,Drowning Whip,Water,55,55,8
+PlantType,Rotbloom,Plant,45,45,12
