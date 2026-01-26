@@ -19,6 +19,10 @@ public abstract class Beast {
     }
 
     public abstract void Attack(Beast b);
+
+    public String getStats(){
+        return name + " | Type : " + type + " | Health : " + currentHp + "hp/" + maxHp + "hp" + "\n";
+    }
     
     public String getHp() {
         return currentHp + "hp/" + maxHp + "hp";

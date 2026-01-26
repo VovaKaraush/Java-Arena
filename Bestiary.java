@@ -44,7 +44,7 @@ public class Bestiary {
         }
         System.out.println("=== Your Bestiary ===");
         for (int i = 0; i < beasts.size(); i++){
-            System.out.println(i+1 + ": " + beasts.get(i).getName());
+            System.out.println(i+1 + ": " + beasts.get(i).getStats());
         }
     }
 
@@ -52,5 +52,4 @@ public class Bestiary {
         return "capacity : " + beasts.size() + "/" + maxSize;
     }
 
-    
 }

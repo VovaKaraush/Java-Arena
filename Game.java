@@ -1,6 +1,5 @@
 import java.io.IOException;
 import java.util.InputMismatchException;
-import java.util.Locale;
 import java.util.Scanner;
 
 public class Game {
@@ -87,7 +86,7 @@ public class Game {
                         player.name = name;
                         player.gold = 100;
                         player.bestiary = new Bestiary(10);
-                        player.activeBeast = 1;
+                        player.activeBeast = 0;
                         // Add the starting beast
                         Beast startingBeast;
                         switch(monster) {
@@ -173,8 +172,10 @@ public class Game {
                     case 1:
                         Combat combat = new Combat();
                         combat.Battle(player);
+                        break;
                     case 2:
                         player.bestiary.listBeasts();
+                        break;
                     case 3:
 
                     case 4:

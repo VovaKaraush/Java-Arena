@@ -1,5 +1,4 @@
 import java.io.*;
-import java.util.*;
 
 public class SaveSystem {
     private static final String SAVE_FILE = "game_save.csv";
@@ -9,7 +8,7 @@ public class SaveSystem {
             w.write(player.name + "," + player.gold + "\n");
             for (Beast beast : player.bestiary.getBeasts()) {
                 w.write(beast.getClass().getSimpleName() + "," + beast.getName() + "," + 
-                        beast.getType() + "," + beast.currentHp + "," + beast.damage + "\n");
+                        beast.getType() + "," + beast.maxHp + "," + beast.currentHp + "," + beast.damage + "\n");
             }
         }
     }
@@ -28,21 +27,21 @@ public class SaveSystem {
             String line;
             while ((line = r.readLine()) != null) {
                 String[] data = line.split(",");
-                Beast beast = createBeast(data[0], data[1], data[2], Integer.parseInt(data[3]), Integer.parseInt(data[4]));
+                Beast beast = createBeast(data[0], data[1], data[2], Integer.parseInt(data[3]), Integer.parseInt(data[4]), Integer.parseInt(data[5]));
                 player.bestiary.addBeast(beast);
             }
         }
         return player;
     }
 
-    private static Beast createBeast(String type, String name, String beastType, int hp, int damage) {
+    private static Beast createBeast(String type, String name, String beastType, int maxHp, int currentHp, int damage) {
         Beast beast = switch(type) {
-            case "FireType" -> new FireType(name, beastType, hp, damage);
-            case "WaterType" -> new WaterType(name, beastType, hp, damage);
-            case "PlantType" -> new PlantType(name, beastType, hp, damage);
-            default -> new FireType(name, beastType, hp, damage);
+            case "FireType" -> new FireType(name, beastType, maxHp, damage);
+            case "WaterType" -> new WaterType(name, beastType, maxHp, damage);
+            case "PlantType" -> new PlantType(name, beastType, maxHp, damage);
+            default -> new FireType(name, beastType, maxHp, damage);
         };
-        beast.currentHp = hp;
+        beast.currentHp = currentHp;
         return beast;
     }
 }

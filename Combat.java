@@ -38,7 +38,15 @@ public class Combat {
                 int resp = scanner.nextInt();
                 switch (resp) {
                     case 1:
+                        System.out.println("Your Beast " + userBeast.getName() + " Attacks the enemy Beast" + ennemyBeast.getName());
                         userBeast.Attack(ennemyBeast);
+                        System.out.println("Ennemy Beast : " + ennemyBeast.getStats());
+                        System.out.println("Your Beast : " + userBeast.getStats());
+                        System.out.println("The ennemy beast attacks you!");
+                        System.out.println("press ENTER to continue");
+                        scanner.nextLine();
+                        ennemyBeast.Attack(userBeast);
+                        System.out.println("Your Beast : " + userBeast.getStats());
                     case 2:
                         break;
                 }
