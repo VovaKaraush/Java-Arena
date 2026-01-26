@@ -29,13 +29,16 @@ public class Game {
                         break;
                     case 2:
                         startNewGame();
+                        break;
                     case 3:
                         System.exit(0);
                     default:
                         System.out.println("Choose a valid option, please!");
+
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Please enter a number!");
+                GameStart();
             }
         }
     }
@@ -50,13 +53,17 @@ public class Game {
             switch (resp) {
                 case 1:
                     CharacterCreate();
+                    break;
                 case 2:
                     GameStart();
+                    break;
                 default:
                     GameStart();
+                    break;
             }
         } catch (InputMismatchException e) {
             System.out.println("Please enter a number!");
+            startNewGame();
         }
     }
 
@@ -98,13 +105,16 @@ public class Game {
                         }
                         player.bestiary.addBeast(startingBeast);
                         MenuPrincipal(player);
+                        break;
                     case 2:
                         GameStart();
+                        break;
                     default:
                         System.out.println("Type 1 for YES and 2 for NO");
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Please enter a number!");
+                CharacterCreate();
             }
         }
     }
@@ -124,6 +134,7 @@ public class Game {
                     } catch (IOException e) {
                         System.out.println("An error occured while saving: " + e.getMessage());
                     }
+                    break;
                 case 2:
                     System.out.println("Are you sure?");
                     System.out.println("1: YES");
@@ -134,19 +145,22 @@ public class Game {
                     } else {
                         ExitMenu(player);
                     }
+                    break;
                 case 3 :
                     MenuPrincipal(player);
+                    break;
                 default:
-                    MenuPrincipal(player);  
+                    MenuPrincipal(player);
+                    break; 
             }
         } catch (InputMismatchException e) {
             System.out.println("Please enter a number!");
+            ExitMenu(player);
         }
     }
 
     public void MenuPrincipal(Player player) {
         while(true){
-            System.out.println("Welcome " + player.name);
             System.out.println("1: Go to the ARENA!");
             System.out.println("2: List bestiary");
             System.out.println("3: Checkout merchant's stock");
@@ -174,9 +188,11 @@ public class Game {
                         } catch (IOException e) {
                             System.out.println("Error saving: " + e.getMessage());
                         }
+                        break;
                 }
             } catch (InputMismatchException e) {
-            System.out.println("Please enter a number!");
+                System.out.println("Please enter a number!");
+                MenuPrincipal(player);
             }
         }
     }

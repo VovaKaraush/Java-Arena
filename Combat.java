@@ -30,8 +30,8 @@ public class Combat {
         while (true) {
             Beast ennemyBeast = createRandomEnemyBeast();
             Beast userBeast = player.GetActiveBeast();
-            System.out.println("You are fighting against : " + ennemyBeast);
-            System.out.println("You are using : " + userBeast);
+            System.out.println("You are fighting against : " + ennemyBeast.getName());
+            System.out.println("You are using : " + userBeast.getName());
             System.out.println("1: Attack");
             System.out.println("2: Escape");
             try {
