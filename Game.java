@@ -1,3 +1,5 @@
+import java.io.IOException;
+import java.util.InputMismatchException;
 import java.util.Locale;
 import java.util.Scanner;
 
@@ -13,17 +15,27 @@ public class Game {
             System.out.println("1: Load a saved game");
             System.out.println("2: Start a new Game");
             System.out.println("3: Exit the game :(");
-            int choice = scanner.nextInt();// Consume the newline left in the buffer
-            switch(choice){
-                case 1:
-                    System.out.println("Sorry, not yet implemented!");
-                    break;
-                case 2:
-                    startNewGame();
-                case 3:
-
-                default:
-                    System.out.println("Choose a valid option, please!");
+            try {
+                int choice = scanner.nextInt();// Consume the newline left in the buffer
+                switch(choice){
+                    case 1:
+                        try {
+                            Player loaded = SaveSystem.loadGame();
+                            System.out.println("Welcome back, " + loaded.name + "!");
+                            MenuPrincipal(loaded);
+                        } catch (IOException e) {
+                            System.out.println("No save file found!");
+                        }
+                        break;
+                    case 2:
+                        startNewGame();
+                    case 3:
+                        System.exit(0);
+                    default:
+                        System.out.println("Choose a valid option, please!");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Please enter a number!");
             }
         }
     }
@@ -31,13 +43,20 @@ public class Game {
     public void startNewGame() {
         System.out.println("Be aware! You will LOSE any previously saved data if you start a New Game!");
         System.out.println("Do you wish to continue? Yes or No");
-        String resp = scanner.nextLine().trim().toLowerCase();
-        if (resp.equals("yes")) {
-            CharacterCreate();
-        } else if (resp.equals("no")) {
-            GameStart();
-        } else {
-            System.out.println("Type YES or NO! Dont be a dumbo");
+        System.out.println("1: YES");
+        System.out.println("2: NO");
+        try {
+            int resp = scanner.nextInt();
+            switch (resp) {
+                case 1:
+                    CharacterCreate();
+                case 2:
+                    GameStart();
+                default:
+                    GameStart();
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Please enter a number!");
         }
     }
 
@@ -52,22 +71,112 @@ public class Game {
             System.out.println("2: Drowning Whip");
             System.out.println("3: Rotbloom");
             int monster = scanner.nextInt();
-            System.out.println("Are you sure? YES or NO");
-            String resp = scanner.nextLine().trim().toLowerCase();
-            scanner.nextLine();
-            if (resp.equals("yes")) {
-                // THIS IS WHERE I HAVE STOPPED
-            } else if (resp.equals("no")) {
-                GameStart();
-            } else {
-                System.out.println("Type YES or NO! Don't be dumb");
+            System.out.println("Are you sure? YES(1) or NO(2)");
+            try {
+                int resp = scanner.nextInt();
+                switch (resp) {
+                    case 1:
+                        Player player = new Player();
+                        player.name = name;
+                        player.gold = 100;
+                        player.bestiary = new Bestiary(10);
+                        player.activeBeast = 1;
+                        // Add the starting beast
+                        Beast startingBeast;
+                        switch(monster) {
+                            case 1:
+                                startingBeast = new FireType("Pyro Butcher", "Fire", 50, 10);
+                                break;
+                            case 2:
+                                startingBeast = new WaterType("Drowning Whip", "Water", 55, 8);
+                                break;
+                            case 3:
+                                startingBeast = new PlantType("Rotbloom", "Plant", 45, 12);
+                                break;
+                            default:
+                                startingBeast = new FireType("Pyro Butcher", "Fire", 50, 10);
+                        }
+                        player.bestiary.addBeast(startingBeast);
+                        MenuPrincipal(player);
+                    case 2:
+                        GameStart();
+                    default:
+                        System.out.println("Type 1 for YES and 2 for NO");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Please enter a number!");
             }
+        }
+    }
+
+    public void ExitMenu(Player player) {
+        System.out.println("1: Save and Exit");
+        System.out.println("2: Exit without Saving");
+        System.out.println("3: Cancel");
+        try {
+            int choice = scanner.nextInt();
+            switch (choice) {
+                case 1:
+                    try {
+                        SaveSystem.saveGame(player);
+                        System.out.println("Game Saved! See ya!");
+                        System.exit(0);
+                    } catch (IOException e) {
+                        System.out.println("An error occured while saving: " + e.getMessage());
+                    }
+                case 2:
+                    System.out.println("Are you sure?");
+                    System.out.println("1: YES");
+                    System.out.println("2: NO");
+                    int resp = scanner.nextInt();
+                    if (resp == 1){
+                        System.exit(0);
+                    } else {
+                        ExitMenu(player);
+                    }
+                case 3 :
+                    MenuPrincipal(player);
+                default:
+                    MenuPrincipal(player);  
+            }
+        } catch (InputMismatchException e) {
+            System.out.println("Please enter a number!");
         }
     }
 
     public void MenuPrincipal(Player player) {
         while(true){
-            
+            System.out.println("Welcome " + player.name);
+            System.out.println("1: Go to the ARENA!");
+            System.out.println("2: List bestiary");
+            System.out.println("3: Checkout merchant's stock");
+            System.out.println("4: Checkout inventory");
+            System.out.println("5: Save");
+            System.out.println("6: Exit the game");
+            try {
+                int choice = scanner.nextInt();
+                switch (choice) {
+                    case 1:
+
+                    case 2:
+                        player.bestiary.listBeasts();
+                    case 3:
+
+                    case 4:
+                        
+                    case 5:
+                        try {
+                            SaveSystem.saveGame(player);
+                            System.out.println("Game saved!");
+                            GameStart();
+                            return;
+                        } catch (IOException e) {
+                            System.out.println("Error saving: " + e.getMessage());
+                        }
+                }
+            } catch (InputMismatchException e) {
+            System.out.println("Please enter a number!");
+            }
         }
     }
 

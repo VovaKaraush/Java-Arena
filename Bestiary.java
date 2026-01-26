@@ -1,27 +1,35 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Beastiary {
+public class Bestiary {
 
     private List<Beast> beasts;
     private int maxSize;
 
-    public Beastiary(int maxSize) {
+    public Bestiary(int maxSize) {
         this.maxSize = 10;
         this.beasts = new ArrayList<>();
     }
 
-    public boolean addPokemon(Beast b) {
+    public List<Beast> getBeasts() {
+        return beasts;
+    }
+    
+    public Beast getBeast(int i){
+        return beasts.get(i);
+    }
+
+    public boolean addBeast(Beast b) {
         if (beasts.size() >= maxSize) {
-            System.out.println("Beastiary is full! Cannot add " + b.getName());
+            System.out.println("Bestiary is full! Cannot add " + b.getName());
             return false;
         }
         beasts.add(b);
-        System.out.println(b.getName() + " added to your Beastiary.");
+        System.out.println(b.getName() + " added to your Bestiary.");
         return true;
     }
 
-    public Beast removePokemon(int index) {
+    public Beast removeBeast(int index) {
         if (index < 0 || index >= beasts.size()) {
             System.out.println("Invalid index.");
             return null;
@@ -31,10 +39,10 @@ public class Beastiary {
 
     public void listBeasts() {
         if (beasts.isEmpty()) {
-            System.out.println("Your Beastiary is empty.");
+            System.out.println("Your Bestiary is empty.");
             return;
         }
-        System.out.println("=== Your Beastiary ===");
+        System.out.println("=== Your Bestiary ===");
         for (int i = 0; i < beasts.size(); i++){
             System.out.println(i + ": " + beasts.get(i));
         }
@@ -43,4 +51,6 @@ public class Beastiary {
     public String capacity(){
         return "capacity : " + beasts.size() + "/" + maxSize;
     }
+
+    
 }

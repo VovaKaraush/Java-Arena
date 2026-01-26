@@ -1,0 +1,47 @@
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Combat {
+    
+    private final Scanner scanner = new Scanner(System.in);   
+    
+    public Beast createRandomEnemyBeast() {
+        int randomType = (int)(Math.random() * 3) + 1;
+        int randomStats = (int)(Math.random() * 5) + 1; // Vary stats slightly
+        
+        switch(randomType) {
+            case 1:
+                return new FireType("Pyro Butcher " + randomStats, "Fire", 45 + randomStats * 2, 8 + randomStats);
+            case 2:
+                return new WaterType("Drowning Whip " + randomStats, "Water", 50 + randomStats * 2, 6 + randomStats);
+            case 3:
+                return new PlantType("Rotbloom " + randomStats, "Plant", 40 + randomStats * 2, 10 + randomStats);
+            default:
+                return new FireType("Pyro Butcher " + randomStats, "Fire", 45 + randomStats * 2, 8 + randomStats);
+        }
+    }
+
+    public void Battle(Player player) {
+        while (true) {
+            Beast ennemyBeast = createRandomEnemyBeast();
+            Beast userBeast = player.GetActiveBeast();
+            System.out.println("You are fighting against : " + ennemyBeast);
+            System.out.println("You are using : " + userBeast);
+            System.out.println("1: Attack");
+            System.out.println("2: Escape");
+            try {
+                int resp = scanner.nextInt();
+                switch (resp) {
+                    case 1:
+                        userBeast.Attack(ennemyBeast);
+                        
+                    case 2:
+                        break;
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Input a number please");
+            }
+        }
+    }
+
+}
