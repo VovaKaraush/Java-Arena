@@ -3,7 +3,12 @@ import java.util.Scanner;
 
 public class Combat {
     
-    private final Scanner scanner = new Scanner(System.in);   
+    private final Scanner scanner = new Scanner(System.in);
+    protected Beast fighter;
+
+    public Combat(){
+        this.fighter = createRandomEnemyBeast();
+    }
     
     public Beast createRandomEnemyBeast() {
         int randomType = (int)(Math.random() * 3) + 1;
@@ -34,7 +39,6 @@ public class Combat {
                 switch (resp) {
                     case 1:
                         userBeast.Attack(ennemyBeast);
-                        
                     case 2:
                         break;
                 }

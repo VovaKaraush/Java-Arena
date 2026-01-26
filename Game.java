@@ -157,7 +157,8 @@ public class Game {
                 int choice = scanner.nextInt();
                 switch (choice) {
                     case 1:
-
+                        Combat combat = new Combat();
+                        combat.Battle(player);
                     case 2:
                         player.bestiary.listBeasts();
                     case 3:
