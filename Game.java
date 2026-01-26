@@ -169,7 +169,7 @@ public class Game {
                         try {
                             SaveSystem.saveGame(player);
                             System.out.println("Game saved!");
-                            GameStart();
+                            MenuPrincipal(player);
                             return;
                         } catch (IOException e) {
                             System.out.println("Error saving: " + e.getMessage());
